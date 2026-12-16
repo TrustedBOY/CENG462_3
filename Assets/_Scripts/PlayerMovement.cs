@@ -11,6 +11,7 @@ public class PlayerMovement : MonoBehaviour
     private static readonly int IsClimbingHash = Animator.StringToHash("isClimbing");
     private static readonly int DyingHash = Animator.StringToHash("Dying");
     private static readonly int ReviveHash = Animator.StringToHash("Revive");
+    private static readonly int ShootHash = Animator.StringToHash("Shoot");
 
     [Header("Speed Settings")] 
     [SerializeField] [Range(0f, 20f)] private float runSpeed = 10f;
@@ -28,12 +29,17 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] Vector2 deathKick = new Vector2(10f, 20f);
     private Animator _anim;
 
+    [Header("Bullet")]
+    [SerializeField] private Transform gun;
+    [SerializeField] private GameObject bullet;
+
     private Vector2 _moveInput;
 
     private Rigidbody2D _rb;
 
     // Colliders
-    private CapsuleCollider2D _bodyCollider;
+    // private CapsuleCollider2D _bodyCollider;
+    private BoxCollider2D _bodyCollider;
     private BoxCollider2D _feetCollider;
 
     // Masks
@@ -41,11 +47,17 @@ public class PlayerMovement : MonoBehaviour
     private int _groundMask;
     private int _jumpableMask;
     private int _enemyMask;
+    private LayerMask _dangerMask;
     private LayerMask _bouncingMask;
 
+    // Default values
     private float _gravityScaleDefault;
+    private Vector2 _spawnPointDefault;
+
+    // Gravity
     private float _lastGroundTouchTime = -10f;
     private float _lastJumpTime = -10f;
+
 
     [SerializeField] private bool isAlive = true;
 
@@ -53,15 +65,22 @@ public class PlayerMovement : MonoBehaviour
     {
         _anim = GetComponent<Animator>();
         _rb = GetComponent<Rigidbody2D>();
-        _bodyCollider = GetComponent<CapsuleCollider2D>();
-        _feetCollider = GetComponent<BoxCollider2D>();
+
+        BoxCollider2D[] colliders = GetComponents<BoxCollider2D>();
+
+        // _bodyCollider = GetComponent<CapsuleCollider2D>();
+        _bodyCollider = colliders[0];
+        _feetCollider = colliders[1];
+
         _groundMask = LayerMask.GetMask("Ground");
         _climbingMask = LayerMask.GetMask("Climbing");
         _jumpableMask = LayerMask.GetMask("Ground", "Climbing");
         _enemyMask = LayerMask.GetMask("Enemy");
+        _dangerMask = LayerMask.GetMask("Enemy" , "Hazards");
         _bouncingMask = LayerMask.GetMask("Bouncing");
 
         _gravityScaleDefault = _rb.gravityScale;
+        _spawnPointDefault = transform.position;
     }
 
     private void Update()
@@ -81,8 +100,10 @@ public class PlayerMovement : MonoBehaviour
         //     _rb.linearVelocity = new Vector2(_rb.linearVelocityX, -maxFallSpeed);
         // }
 
-        if (!isAlive) Revive(new Vector2(-15,8));
-
+        if (!isAlive)
+        {
+            //Revive(_spawnPointDefault);
+        }
         Run();
         ClimbLadder();
         FlipSprite();
@@ -123,6 +144,14 @@ public class PlayerMovement : MonoBehaviour
         _anim.SetBool(IsJumpingHash, true);
     }
     
+    private void OnAttack(InputValue value)
+    {
+        if (!isAlive) return;
+
+        _anim.SetTrigger(ShootHash);
+        Instantiate(bullet, gun.position, transform.rotation);
+    }
+
     private void OnCollisionEnter2D(Collision2D other)
     {
         // Debug.Log("Triggered");
@@ -214,8 +243,9 @@ public class PlayerMovement : MonoBehaviour
     }
     private bool Die(int kickDirection)
     {
-        if (!_bodyCollider.IsTouchingLayers(_enemyMask)) return false;
-        
+        // if (!_bodyCollider.IsTouchingLayers(_dangerMask) && !_feetCollider.IsTouchingLayers(_dangerMask)) return false;
+        if(!_rb.IsTouchingLayers(_dangerMask)) return false;
+
         isAlive = false;
         _anim.SetTrigger(DyingHash);
         _rb.gravityScale = _gravityScaleDefault;
