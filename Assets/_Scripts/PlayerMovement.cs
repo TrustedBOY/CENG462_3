@@ -1,11 +1,17 @@
 using System;
+using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.Serialization;
 
 public class PlayerMovement : MonoBehaviour
 {
+
+    private Coroutine deathCoroutine;
+
+
     private static readonly int IsRunningHash = Animator.StringToHash("isRunning");
     private static readonly int IsJumpingHash = Animator.StringToHash("isJumping");
     private static readonly int IsClimbingHash = Animator.StringToHash("isClimbing");
@@ -32,6 +38,9 @@ public class PlayerMovement : MonoBehaviour
     [Header("Bullet")]
     [SerializeField] private Transform gun;
     [SerializeField] private GameObject bullet;
+    [SerializeField] private float reloadTime = 0.5f;
+    private float lastShotTime = -10f;
+
 
     private Vector2 _moveInput;
 
@@ -143,10 +152,14 @@ public class PlayerMovement : MonoBehaviour
         _anim.SetBool(IsClimbingHash, false);
         _anim.SetBool(IsJumpingHash, true);
     }
-    
+
     private void OnAttack(InputValue value)
     {
         if (!isAlive) return;
+
+        if (Time.time - lastShotTime < reloadTime) return;
+
+        lastShotTime = Time.time;
 
         _anim.SetTrigger(ShootHash);
         Instantiate(bullet, gun.position, transform.rotation);
@@ -179,6 +192,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void ClimbLadder()
     {
+        if (!isAlive) return;
+
         // Skip ladder physics briefly after jumping so we don't cancel jump velocity or zero out gravity
         if (Time.time - _lastJumpTime < ladderJumpCooldown) return;
 
@@ -231,14 +246,28 @@ public class PlayerMovement : MonoBehaviour
         return _feetCollider.IsTouchingLayers(_jumpableMask) || _bodyCollider.IsTouchingLayers(_climbingMask);
     }
 
+    public void Revive()
+    {
+        Revive(_spawnPointDefault);
+    }
+
     private bool Revive(Vector2 spawnPoint)
     {
         if (isAlive) return false;
-        
+
+        if (deathCoroutine != null)
+        {
+            StopCoroutine(deathCoroutine);
+            deathCoroutine = null;
+        }
+
         isAlive = true;
+        _rb.gravityScale = _gravityScaleDefault;
         transform.position = spawnPoint;
         _anim.SetTrigger(ReviveHash);
-        
+        _feetCollider.enabled = true;
+        _bodyCollider.enabled = true;
+
         return true;
     }
     private bool Die(int kickDirection)
@@ -250,8 +279,27 @@ public class PlayerMovement : MonoBehaviour
         _anim.SetTrigger(DyingHash);
         _rb.gravityScale = _gravityScaleDefault;
         _rb.linearVelocity = new Vector2(deathKick.x * kickDirection, deathKick.y);
-                
+        _feetCollider.enabled = false;
+        _bodyCollider.enabled = false;
+
+        Debug.Log("Before waiting");
+
+        deathCoroutine = StartCoroutine(StopMovement());
+
         return true;
 
+    }
+
+    private IEnumerator StopMovement()
+    {
+        Debug.Log("Before waiting");
+
+        yield return new WaitForSeconds(3f);
+
+        Debug.Log("3 seconds passed!");
+
+        _rb.gravityScale = 0;
+        _rb.linearVelocity = Vector2.zero;
+        
     }
 }

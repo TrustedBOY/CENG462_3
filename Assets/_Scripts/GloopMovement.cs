@@ -41,4 +41,10 @@ public class GloopMovement : MonoBehaviour
         // The sprite faces right at scale x = 1; -1 mirrors it, edge sensor and all.
         transform.localScale = new Vector3(Mathf.Sign(moveSpeed), 1f, 1f);
     }
+
+    public void TakeDamage()
+    {
+            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x , _rb.linearVelocity.y + 15);
+
+    }
 }

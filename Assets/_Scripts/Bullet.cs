@@ -4,11 +4,11 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     [SerializeField] float bulletSpeed = 20f; // units per second
+    [SerializeField] GameObject startPrefab;
+    [SerializeField] Transform hitPoint;
     Rigidbody2D body; // moves the star; no gravity acts on it
     float xSpeed; // the star's velocity along x: + right, - left
 
-
-    private int _hits = 0;
 
     void Start()
     {
@@ -23,11 +23,15 @@ public class Bullet : MonoBehaviour
         {
             FlipFace();
         }
+
+
+
+        body.linearVelocity = new Vector2(xSpeed, 3f);
     }
     void Update()
     {
         // Straight ahead at a steady speed, never up or down.
-        body.linearVelocity = new Vector2(xSpeed, 0f);
+        
     }
 
     private void FlipFace()
@@ -37,9 +41,23 @@ public class Bullet : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+
+        body.linearVelocity = Vector2.zero;
+        body.gravityScale = 0;
+
+        Instantiate(startPrefab, hitPoint.position, hitPoint.rotation);
+
         if (collision.gameObject.CompareTag("Enemy"))
         {
-            Destroy(collision.gameObject); 
+            if (collision.gameObject.TryGetComponent<EnemyHealth>(out var enemy))
+            {
+                enemy.TakeDamage();
+            }
+            else 
+            {
+                Destroy(collision.gameObject);
+            }
+            
             Destroy(gameObject);
             return;
 
