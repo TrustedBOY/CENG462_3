@@ -128,7 +128,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnJump(InputValue value)
     {
-        if (!isAlive) return;
+        if (!isAlive)
+        {
+            Revive();
+            return;
+        }
 
         // Variable jump height: cut upward velocity when the jump button is released
         if (!value.isPressed)

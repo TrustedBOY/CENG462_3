@@ -29,8 +29,14 @@ public class GloopMovement : MonoBehaviour
         _rb.linearVelocity = new Vector2(moveSpeed, _rb.linearVelocity.y);
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        Debug.Log("Gloop - Enter Trigger");
+    }
+
     private void OnTriggerExit2D(Collider2D other)
     {
+        Debug.Log("Gloop - exit Trigger");
         moveSpeed = -moveSpeed;
         FlipFacing();
     }
