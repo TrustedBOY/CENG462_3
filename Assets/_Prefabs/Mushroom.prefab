@@ -179,3 +179,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73e1971731e8ce697a9729886774c491, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MushroomScript
+  bounceSFX: {fileID: 8300000, guid: d61eeb03313eb45459c51f08de6ebd37, type: 3}
+  sfxVolume: 1

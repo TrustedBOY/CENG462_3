@@ -161,6 +161,17 @@
                 },
                 {
                     "name": "",
+                    "id": "c275dc68-a2b1-42f9-9649-3984106bd77d",
+                    "path": "<Keyboard>/ctrl",
+                    "interactions": "Press(behavior=2)",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "2ac28bb5-e916-490c-ba67-4a38ba28066c",
                     "path": "<Keyboard>/shift",
                     "interactions": "",

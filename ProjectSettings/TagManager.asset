@@ -20,7 +20,7 @@ TagManager:
   - Bouncing
   - Hazards
   - Bullet
-  - 
+  - Interactables
   - 
   - 
   - 
@@ -53,6 +53,9 @@ TagManager:
     locked: 0
   - name: Hazards
     uniqueID: 3406935733
+    locked: 0
+  - name: Interactables
+    uniqueID: 2383190601
     locked: 0
   - name: Player
     uniqueID: 3434671831
