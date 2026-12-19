@@ -127,7 +127,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.008307457, y: -0.16891098}
+  m_Offset: {x: 0.003484249, y: -0.015622616}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -137,7 +137,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.34657097, y: 1.662178}
+  m_Size: {x: 1.2663012, y: 1.9687548}
   m_EdgeRadius: 0
 --- !u!114 &206175149381556849
 MonoBehaviour:
@@ -151,3 +151,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c90e7c3433ee8a3488fbc196f1fbd116, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelExit
+  levelLoadDelay: 3
+  levelEndSFX: {fileID: 8300000, guid: 8384e96bc3d142e499a4b4ae1a994ee2, type: 3}
+  sfxVolume: 1

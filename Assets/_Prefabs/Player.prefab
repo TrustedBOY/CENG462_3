@@ -86,7 +86,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -860295465
-  m_SortingLayer: 5
+  m_SortingLayer: 6
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 1857188551261513057, guid: 1f20a47abe7d3628489b88afcc4e925c, type: 3}
@@ -291,6 +291,9 @@ MonoBehaviour:
   deathKick: {x: 10, y: 20}
   gun: {fileID: 4380917103899817233}
   bullet: {fileID: 5964507340083129422, guid: 1eb14e28ae9da8d42891b411b6cf9bd4, type: 3}
+  reloadTime: 0.5
+  shootSFX: {fileID: 8300000, guid: 5910c67c668fc0349bd7a09b086f996f, type: 3}
+  sfxVolume: 0.5
   isAlive: 1
 --- !u!1 &3902759153384973870
 GameObject:

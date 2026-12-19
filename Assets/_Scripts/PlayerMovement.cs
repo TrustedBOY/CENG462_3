@@ -41,6 +41,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float reloadTime = 0.5f;
     private float lastShotTime = -10f;
 
+    [Header("Audio")]
+    [SerializeField] AudioClip shootSFX;
+    [SerializeField] float sfxVolume = 0.5f; // 0 is silent, 1 is full volume
+
 
     private Vector2 _moveInput;
 
@@ -121,7 +125,6 @@ public class PlayerMovement : MonoBehaviour
 
     private void OnMove(InputValue value)
     {
-        if (!isAlive) return;
 
         _moveInput = value.Get<Vector2>();
     }
@@ -167,6 +170,7 @@ public class PlayerMovement : MonoBehaviour
 
         _anim.SetTrigger(ShootHash);
         Instantiate(bullet, gun.position, transform.rotation);
+        AudioSource.PlayClipAtPoint(shootSFX, gameObject.transform.position, sfxVolume);
     }
 
     private void OnCollisionEnter2D(Collision2D other)
@@ -188,6 +192,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void Run()
     {
+        if (!isAlive) return;
+
         var playerVelocity = new Vector2(_moveInput.x * runSpeed, _rb.linearVelocity.y);
         _rb.linearVelocity = playerVelocity;
 
@@ -217,6 +223,8 @@ public class PlayerMovement : MonoBehaviour
 
     private void FlipSprite()
     {
+        if (!isAlive) return;
+
         if (IsMovingHorizontally())
         {
             var direction = Mathf.Sign(_rb.linearVelocity.x);
@@ -267,6 +275,9 @@ public class PlayerMovement : MonoBehaviour
 
         isAlive = true;
         _rb.gravityScale = _gravityScaleDefault;
+
+        _rb.linearVelocity = Vector2.zero;
+
         transform.position = spawnPoint;
         _anim.SetTrigger(ReviveHash);
         _feetCollider.enabled = true;
@@ -276,8 +287,8 @@ public class PlayerMovement : MonoBehaviour
     }
     private bool Die(int kickDirection)
     {
-        // if (!_bodyCollider.IsTouchingLayers(_dangerMask) && !_feetCollider.IsTouchingLayers(_dangerMask)) return false;
-        if(!_rb.IsTouchingLayers(_dangerMask)) return false;
+        if (!isAlive) return false;                          // ← the real fix
+        if (!_rb.IsTouchingLayers(_dangerMask)) return false;
 
         isAlive = false;
         _anim.SetTrigger(DyingHash);
@@ -286,24 +297,26 @@ public class PlayerMovement : MonoBehaviour
         _feetCollider.enabled = false;
         _bodyCollider.enabled = false;
 
-        Debug.Log("Before waiting");
-
+        // Safety net: never leave an old coroutine running
+        if (deathCoroutine != null) StopCoroutine(deathCoroutine);
         deathCoroutine = StartCoroutine(StopMovement());
 
-        return true;
+        // Lives and reloads are the GameSession's job. Find it, and tell it.
+        FindAnyObjectByType<GameSession>().ProcessPlayerDeath();
 
+        return true;
     }
+
+
 
     private IEnumerator StopMovement()
     {
-        Debug.Log("Before waiting");
-
         yield return new WaitForSeconds(3f);
 
-        Debug.Log("3 seconds passed!");
+        if (isAlive) yield break;   // belt + suspenders: never freeze a living player
 
         _rb.gravityScale = 0;
         _rb.linearVelocity = Vector2.zero;
-        
+        deathCoroutine = null;
     }
 }
