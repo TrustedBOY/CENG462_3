@@ -50,7 +50,7 @@ public class GloopMovement : MonoBehaviour
 
     public void TakeDamage()
     {
-            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x , _rb.linearVelocity.y + 15);
+            _rb.linearVelocity = new Vector2(_rb.linearVelocity.x , _rb.linearVelocity.y + 10);
 
     }
 }

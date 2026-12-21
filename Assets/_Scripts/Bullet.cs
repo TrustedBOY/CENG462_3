@@ -45,7 +45,7 @@ public class Bullet : MonoBehaviour
         body.linearVelocity = Vector2.zero;
         body.gravityScale = 0;
 
-        Instantiate(startPrefab, hitPoint.position, hitPoint.rotation);
+        
 
         if (collision.gameObject.CompareTag("Enemy"))
         {
@@ -63,7 +63,9 @@ public class Bullet : MonoBehaviour
 
         }
 
-        Destroy(gameObject , 1f) ;
+        Instantiate(startPrefab, hitPoint.position, hitPoint.rotation);
+
+        Destroy(gameObject , 0.5f) ;
 
 
 
