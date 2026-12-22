@@ -4,6 +4,7 @@ using UnityEngine;
 public class Bullet : MonoBehaviour
 {
     [SerializeField] float bulletSpeed = 20f; // units per second
+    [SerializeField] float lifeTime = 2f;
     [SerializeField] GameObject startPrefab;
     [SerializeField] Transform hitPoint;
     Rigidbody2D body; // moves the star; no gravity acts on it
@@ -12,6 +13,8 @@ public class Bullet : MonoBehaviour
 
     void Start()
     {
+        Destroy(gameObject, lifeTime);
+        
         body = GetComponent<Rigidbody2D>(); // look it up once and keep it
                                             // The scene holds one PlayerMovement, Evren's. Searching the scene is
                                             // slow, so the star does it once, as it appears, and never in Update.
@@ -51,7 +54,7 @@ public class Bullet : MonoBehaviour
         {
             if (collision.gameObject.TryGetComponent<EnemyHealth>(out var enemy))
             {
-                enemy.TakeDamage();
+                enemy.Hit();
             }
             else 
             {

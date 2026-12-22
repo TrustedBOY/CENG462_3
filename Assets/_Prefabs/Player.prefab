@@ -293,7 +293,7 @@ MonoBehaviour:
   bullet: {fileID: 5964507340083129422, guid: 1eb14e28ae9da8d42891b411b6cf9bd4, type: 3}
   reloadTime: 0.5
   shootSFX: {fileID: 8300000, guid: 5910c67c668fc0349bd7a09b086f996f, type: 3}
-  sfxVolume: 0.5
+  sfxVolume: 5
   isAlive: 1
 --- !u!1 &3902759153384973870
 GameObject:

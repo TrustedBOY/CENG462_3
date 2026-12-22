@@ -39,10 +39,10 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private Transform gun;
     [SerializeField] private GameObject bullet;
     [SerializeField] private float reloadTime = 0.5f;
-    private float lastShotTime = -10f;
+    private float _lastShotTime = -10f;
 
     [Header("Audio")]
-    [SerializeField] AudioClip shootSFX;
+    [SerializeField] AudioClip shootSfx;
     [SerializeField] float sfxVolume = 0.5f; // 0 is silent, 1 is full volume
 
 
@@ -164,13 +164,13 @@ public class PlayerMovement : MonoBehaviour
     {
         if (!isAlive) return;
 
-        if (Time.time - lastShotTime < reloadTime) return;
+        if (Time.time - _lastShotTime < reloadTime) return;
 
-        lastShotTime = Time.time;
+        _lastShotTime = Time.time;
 
         _anim.SetTrigger(ShootHash);
         Instantiate(bullet, gun.position, transform.rotation);
-        AudioSource.PlayClipAtPoint(shootSFX, gameObject.transform.position, sfxVolume);
+        AudioSource.PlayClipAtPoint(shootSfx, gameObject.transform.position, sfxVolume);
     }
 
     private void OnCollisionEnter2D(Collision2D other)

@@ -251,6 +251,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GloopMovement
   moveSpeed: 3
+  jumpForce: 20
+  knockbackPauseDuration: 1
 --- !u!114 &2958932427356246584
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -263,4 +265,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 22dbaeaa87fd0bd4eb41701231865078, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  HealthPoints: 2
+  healthPoints: 2

@@ -153,4 +153,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelExit
   levelLoadDelay: 3
   levelEndSFX: {fileID: 8300000, guid: 8384e96bc3d142e499a4b4ae1a994ee2, type: 3}
-  sfxVolume: 1
+  sfxVolume: 6

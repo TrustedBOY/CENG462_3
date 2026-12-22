@@ -1,18 +1,28 @@
+using System;
 using UnityEngine;
 
 public class EnemyHealth : MonoBehaviour
 {
-    [SerializeField] private int HealthPoints = 2;
+    [SerializeField] private int healthPoints = 2;
 
-    public void TakeDamage()
+    private BoxCollider2D[] _colliders;
+    public void Awake()
     {
-        if (--HealthPoints == 0)
+        _colliders = GetComponents<BoxCollider2D>();
+    }
+
+    public void Hit()
+    {
+        GetComponent<GloopMovement>().Hit();
+        
+        if (--healthPoints == 0)
         {
-            Destroy(gameObject);
+            Destroy(gameObject , 2f);
+            _colliders[0].enabled = false;
         }
-        else
-        {
-            GetComponent<GloopMovement>().TakeDamage();
-        }
+        // else
+        // {
+        //     
+        // }
     }
 }
