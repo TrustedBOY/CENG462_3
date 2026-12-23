@@ -1,6 +1,7 @@
 using UnityEngine;
 // Bullet: a star that Evren fires. It flies straight ahead, the way Evren faced
 // when he fired, at a steady speed.
+[RequireComponent(typeof(Rigidbody2D))]
 public class Bullet : MonoBehaviour
 {
     [SerializeField] float bulletSpeed = 20f; // units per second
@@ -30,11 +31,6 @@ public class Bullet : MonoBehaviour
 
 
         body.linearVelocity = new Vector2(xSpeed, 3f);
-    }
-    void Update()
-    {
-        // Straight ahead at a steady speed, never up or down.
-        
     }
 
     private void FlipFace()

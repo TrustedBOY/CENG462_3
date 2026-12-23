@@ -251,8 +251,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GloopMovement
   moveSpeed: 3
-  jumpForce: 20
-  knockbackPauseDuration: 1
+  jumpForce: 16
+  knockbackPauseDuration: 0.5
+  gloopHitSfx: {fileID: 8300000, guid: 86988fbff50fd6c479eefc1b65815baf, type: 3}
+  gloopHitSfxVolume: 1
 --- !u!114 &2958932427356246584
 MonoBehaviour:
   m_ObjectHideFlags: 0

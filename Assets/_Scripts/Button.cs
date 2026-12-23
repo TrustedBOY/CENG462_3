@@ -15,12 +15,16 @@ public class TrapButton : MonoBehaviour
     [Header("Who can press it")]
     [SerializeField] private string playerTag = "Player";
 
-    [Header("Animator")]
+    [Header("Audio")]
+    [SerializeField] private AudioClip clickSfx;
+    [SerializeField] private float clickVolume = 1f;
+
     private static readonly int IsOnHash = Animator.StringToHash("IsON");
     private static readonly int FlickerHash = Animator.StringToHash("Flicker");
 
     private Animator _anim; 
     private Coroutine _routine;
+
     private bool _isFlickering;
 
     private TilemapRenderer _trapRenderer;
@@ -57,6 +61,9 @@ public class TrapButton : MonoBehaviour
             _isFlickering = false;
         }
 
+        AudioSource.PlayClipAtPoint(clickSfx, gameObject.transform.position, clickVolume);
+
+
         SetTraps(false);
 
         yield return new WaitForSeconds(Mathf.Max(0f, disableDuration - flickerTime));
@@ -65,6 +72,8 @@ public class TrapButton : MonoBehaviour
         _anim.SetTrigger(FlickerHash);
         yield return new WaitForSeconds(flickerTime);
 
+        Vector3 playPos = new Vector3(gameObject.transform.position.x, gameObject.transform.position.y, -10);
+        AudioSource.PlayClipAtPoint(clickSfx, playPos, clickVolume);
         _isFlickering = false;
         SetTraps(true);
         _routine = null;

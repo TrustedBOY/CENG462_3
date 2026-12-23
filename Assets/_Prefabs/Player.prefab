@@ -228,7 +228,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.029688358, y: -0.46116948}
+  m_Offset: {x: -0.03036499, y: -0.46116948}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -238,7 +238,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.4124174, y: 0.0788703}
+  m_Size: {x: 0.4056511, y: 0.0788703}
   m_EdgeRadius: 0
 --- !u!114 &5791970745928744709
 MonoBehaviour:
@@ -292,8 +292,10 @@ MonoBehaviour:
   gun: {fileID: 4380917103899817233}
   bullet: {fileID: 5964507340083129422, guid: 1eb14e28ae9da8d42891b411b6cf9bd4, type: 3}
   reloadTime: 0.5
-  shootSFX: {fileID: 8300000, guid: 5910c67c668fc0349bd7a09b086f996f, type: 3}
-  sfxVolume: 5
+  shootSfx: {fileID: 8300000, guid: 5910c67c668fc0349bd7a09b086f996f, type: 3}
+  shootSfxVolume: 1
+  deathSfx: {fileID: 8300000, guid: c38b2fb1297a01b45a717ba140ff21e7, type: 3}
+  deathSfxVolume: 1
   isAlive: 1
 --- !u!1 &3902759153384973870
 GameObject:

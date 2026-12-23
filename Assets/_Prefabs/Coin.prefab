@@ -165,4 +165,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoinPickup
   coinPickupSFX: {fileID: 8300000, guid: 7e7ba4d14372d5f418af3bb9912c1079, type: 3}
-  sfxVolume: 10
+  sfxVolume: 1

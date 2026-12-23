@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 
+[RequireComponent(typeof(GloopMovement))]
 public class EnemyHealth : MonoBehaviour
 {
     [SerializeField] private int healthPoints = 2;
@@ -13,16 +14,14 @@ public class EnemyHealth : MonoBehaviour
 
     public void Hit()
     {
-        GetComponent<GloopMovement>().Hit();
-        
+        GloopMovement mainScript = GetComponent<GloopMovement>();
+        mainScript.Hit();
+
         if (--healthPoints == 0)
         {
             Destroy(gameObject , 2f);
             _colliders[0].enabled = false;
+            mainScript.Die();
         }
-        // else
-        // {
-        //     
-        // }
     }
 }

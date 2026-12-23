@@ -27,8 +27,7 @@ public class GameSession : MonoBehaviour
             DontDestroyOnLoad(gameObject); // the first one: keep it when scenes load
         }
     }
-    // PlayerMovement calls this when Evren is caught. Public, so that other
-    // classes can call it.
+    // PlayerMovement calls this when Evren is caught. Public, so that other classes can call it.
     public void ProcessPlayerDeath()
     {
         StartCoroutine(RestartAfterDelay()); // the GameSession waits, not Evren
@@ -49,8 +48,9 @@ public class GameSession : MonoBehaviour
     }
     void TakeLife()
     {
-        playerLives--; // the short way of writing playerLives = playerLives - 1;
-                       // The same level again, from the start.
+        playerLives--;
+        
+        // The same level again, from the start.
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene(currentSceneIndex);
     }

@@ -16,7 +16,8 @@ public class MushroomScript : MonoBehaviour
 
     public void OnCollisionEnter2D(Collision2D other)
     {
-        AudioSource.PlayClipAtPoint(bounceSFX, gameObject.transform.position, sfxVolume);
+        Vector3 playPos = new Vector3(gameObject.transform.position.x, gameObject.transform.position.y, -10);
+        AudioSource.PlayClipAtPoint(bounceSFX, playPos, sfxVolume);
         _anim.SetTrigger(Trigger);
     }
 }

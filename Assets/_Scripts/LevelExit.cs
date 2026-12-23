@@ -10,13 +10,13 @@ public class LevelExit : MonoBehaviour
     bool isLeaving; // true once Evren is on his way out: the door opens once
                     // Unity sends this message when another collider enters this trigger.
 
-    [SerializeField] float levelLoadDelay = 1f; // seconds, in real time
+    [SerializeField] float levelLoadDelay = 1f;
 
-    [SerializeField] AudioClip levelEndSFX; // SFX: sound effect
-    [SerializeField] float sfxVolume = 0.5f; // 0 is silent, 1 is full volume
+    [SerializeField] AudioClip levelEndSFX;
+    [SerializeField] float sfxVolume = 0.5f;
 
     void OnTriggerEnter2D(Collider2D other)
-    {
+    { 
         if (!other.CompareTag("Player")) return; // only Evren leaves the level
         if (isLeaving) return; // his second collider, or a second visit: ignore it
         isLeaving = true;

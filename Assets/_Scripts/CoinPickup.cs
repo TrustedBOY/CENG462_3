@@ -31,7 +31,9 @@ public class CoinPickup : MonoBehaviour
             _anim.SetTrigger(PickupHash);
             // A sound that outlives the coin. It is played where the camera is,
             // so that it is equally loud wherever the coin was.
-            AudioSource.PlayClipAtPoint(coinPickupSFX, gameObject.transform.position, sfxVolume);
+            Vector3 playPos = new Vector3(gameObject.transform.position.x, gameObject.transform.position.y, -10);
+
+            AudioSource.PlayClipAtPoint(coinPickupSFX, playPos, sfxVolume);
 
             Destroy(gameObject , 1f ); // the coin goes, not Evren
         }

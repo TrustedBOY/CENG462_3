@@ -8,10 +8,4 @@ public class StarScript : MonoBehaviour
         //Debug.Log("spawned");
         Destroy(gameObject, 0.5f);
     }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

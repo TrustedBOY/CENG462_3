@@ -180,4 +180,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MushroomScript
   bounceSFX: {fileID: 8300000, guid: d61eeb03313eb45459c51f08de6ebd37, type: 3}
-  sfxVolume: 3
+  sfxVolume: 1

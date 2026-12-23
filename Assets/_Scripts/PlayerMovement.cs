@@ -43,7 +43,10 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] AudioClip shootSfx;
-    [SerializeField] float sfxVolume = 0.5f; // 0 is silent, 1 is full volume
+    [SerializeField] float shootSfxVolume = 0.5f; 
+    [SerializeField] AudioClip deathSfx;
+    [SerializeField] float deathSfxVolume = 0.5f; 
+
 
 
     private Vector2 _moveInput;
@@ -133,7 +136,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (!isAlive)
         {
-            Revive();
+            // Revive();
             return;
         }
 
@@ -170,7 +173,8 @@ public class PlayerMovement : MonoBehaviour
 
         _anim.SetTrigger(ShootHash);
         Instantiate(bullet, gun.position, transform.rotation);
-        AudioSource.PlayClipAtPoint(shootSfx, gameObject.transform.position, sfxVolume);
+        Vector3 playPos = new Vector3(gameObject.transform.position.x, gameObject.transform.position.y, -10);
+        AudioSource.PlayClipAtPoint(shootSfx, playPos, shootSfxVolume);
     }
 
     private void OnCollisionEnter2D(Collision2D other)
@@ -296,6 +300,11 @@ public class PlayerMovement : MonoBehaviour
         _rb.linearVelocity = new Vector2(deathKick.x * kickDirection, deathKick.y);
         _feetCollider.enabled = false;
         _bodyCollider.enabled = false;
+
+        Vector3 playPos = new Vector3(gameObject.transform.position.x, gameObject.transform.position.y, -10);
+
+        AudioSource.PlayClipAtPoint(deathSfx, playPos, deathSfxVolume);
+
 
         // Safety net: never leave an old coroutine running
         if (deathCoroutine != null) StopCoroutine(deathCoroutine);
