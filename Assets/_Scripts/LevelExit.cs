@@ -30,6 +30,9 @@ public class LevelExit : MonoBehaviour
     {
         // Wait here for levelLoadDelay seconds; the game runs on meanwhile.
         yield return new WaitForSecondsRealtime(levelLoadDelay);
+
+        FindAnyObjectByType<GameSession>().EndLevel();
+
         // The level that is playing now, and its number in the Scene List.
         int currentSceneIndex = SceneManager.GetActiveScene().buildIndex;
         SceneManager.LoadScene(currentSceneIndex + 1); // the next one in the list

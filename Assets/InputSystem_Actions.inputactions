@@ -27,6 +27,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Heal",
+                    "type": "Button",
+                    "id": "5510d9bf-8109-4631-8039-db2aa934b3ad",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Attack",
                     "type": "Button",
                     "id": "4eda2591-26a2-45bd-81b4-1a626aa57d11",
@@ -167,6 +177,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Jump",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f51f0088-ef2b-42c8-97f1-1ad40386eeac",
+                    "path": "<Keyboard>/h",
+                    "interactions": "Press",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Heal",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

@@ -43,9 +43,11 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] AudioClip shootSfx;
-    [SerializeField] float shootSfxVolume = 0.5f; 
+    [SerializeField] float shootSfxVolume = 1f; 
     [SerializeField] AudioClip deathSfx;
-    [SerializeField] float deathSfxVolume = 0.5f; 
+    [SerializeField] float deathSfxVolume = 1f;
+    [SerializeField] AudioClip healSfx;
+    [SerializeField] float healSfxVolume = 1f;
 
 
 
@@ -175,6 +177,15 @@ public class PlayerMovement : MonoBehaviour
         Instantiate(bullet, gun.position, transform.rotation);
         Vector3 playPos = new Vector3(gameObject.transform.position.x, gameObject.transform.position.y, -10);
         AudioSource.PlayClipAtPoint(shootSfx, playPos, shootSfxVolume);
+    }
+
+    private void OnHeal(InputValue value)
+    {
+        if (FindAnyObjectByType<GameSession>().CoinsToLive())
+        {
+            Vector3 playPos = new Vector3(gameObject.transform.position.x, gameObject.transform.position.y, -10);
+            AudioSource.PlayClipAtPoint(healSfx, playPos, healSfxVolume);
+        }
     }
 
     private void OnCollisionEnter2D(Collision2D other)

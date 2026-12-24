@@ -26,7 +26,7 @@ public class CoinPickup : MonoBehaviour
             if (!other.CompareTag("Player")) return; // only Evren collects coins
             if (wasCollected) return; // his second collider: the coin is taken already
             wasCollected = true;
-
+            FindAnyObjectByType<GameSession>().AddCoin();
 
             _anim.SetTrigger(PickupHash);
             // A sound that outlives the coin. It is played where the camera is,

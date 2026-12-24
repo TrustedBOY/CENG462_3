@@ -296,6 +296,8 @@ MonoBehaviour:
   shootSfxVolume: 1
   deathSfx: {fileID: 8300000, guid: c38b2fb1297a01b45a717ba140ff21e7, type: 3}
   deathSfxVolume: 1
+  healSfx: {fileID: 8300000, guid: 0f9acdb139baa8344a918f35fbcada22, type: 3}
+  healSfxVolume: 1
   isAlive: 1
 --- !u!1 &3902759153384973870
 GameObject:

@@ -76,8 +76,7 @@ public class GloopMovement : MonoBehaviour
     private void FlipFacing()
     {
         var direction = Mathf.Sign(_rb.linearVelocity.x);
-        transform.localScale = new Vector3(Math.Abs(transform.localScale.x) * direction, transform.localScale.y, transform.localScale.z);
-        Debug.Log(direction);
+        transform.localScale = new Vector3(Math.Abs(transform.localScale.x) * direction, transform.localScale.y, transform.localScale.z); 
     }   
 
     public void Hit()
