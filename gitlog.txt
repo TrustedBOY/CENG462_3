@@ -1,0 +1,696 @@
+commit 6882cc072e62d353dadb1a1b9650e04e054a21b0
+Author: Amir <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-24 15:25:31 +0300
+
+    Devlog and ReadMe added
+
+ Assets/Scenes/Level_01.unity | 4968 ++++++------------------------------------
+ Devlog.md                    |   23 +
+ Devlog.pdf                   |  Bin 0 -> 38323 bytes
+ README.md                    |   44 +
+ README.pdf                   |  Bin 0 -> 58680 bytes
+ 5 files changed, 773 insertions(+), 4262 deletions(-)
+
+commit f71ca6a7b2cf34ff0e3700504ac414736f145ffb
+Author: Amir <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-24 14:38:50 +0300
+
+    CoinCount is gonna stay saved - UI added - Heal mechanism added to turn coins into health - Small fixes in MasterGloop
+
+ Assets/InputSystem_Actions.inputactions            |  21 +
+ Assets/Scenes/Level_01.unity                       | 402 +++++++++++++++
+ Assets/Scenes/Level_02.unity                       |   8 +
+ Assets/Scenes/Level_03.unity                       | 376 +++++++++------
+ Assets/Scenes/Level_04.unity                       | 250 ++++++----
+ .../LiberationSans SDF - Fallback.asset            | 146 +++---
+ .../PressStart2P-Regular SDF.asset                 | 306 ++++++++++++
+ .../PressStart2P-Regular SDF.asset.meta            |   8 +
+ .../Fonts & Materials/PressStart2P-Regular.ttf     | Bin 0 -> 116008 bytes
+ .../PressStart2P-Regular.ttf.meta                  |  21 +
+ Assets/_Prefabs/GameSession.prefab                 | 537 ++++++++++++++++++++-
+ Assets/_Prefabs/Player.prefab                      |   2 +
+ Assets/_Scripts/CoinPickup.cs                      |   2 +-
+ Assets/_Scripts/GameSession.cs                     |  56 ++-
+ Assets/_Scripts/GloopMovement.cs                   |   3 +-
+ Assets/_Scripts/LevelExit.cs                       |   3 +
+ Assets/_Scripts/PlayerMovement.cs                  |  15 +-
+ 17 files changed, 1824 insertions(+), 332 deletions(-)
+
+commit 8d167520bd6c9467e4cf251bf1930bb7dcb6a1ba
+Author: Amir <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-23 20:03:06 +0300
+
+    new SFXs (Button , Death , GloopHit) - A new Enemy Variable (GloopMaster) - Loading screen added to each level, so now it give a fade in effect instead of popping in-
+
+ Assets/Scenes/Level_01.unity                       |  102 +-
+ Assets/Scenes/Level_02.unity                       |   98 +
+ Assets/Scenes/Level_03.unity                       | 1949 +++++++++++++++-----
+ Assets/Scenes/Level_04.unity                       | 1240 +++++++------
+ Assets/_Audio/Bounce.m4a                           |  Bin 46118 -> 0 bytes
+ Assets/_Audio/Button_in.wav                        |  Bin 0 -> 41034 bytes
+ Assets/_Audio/Button_in.wav.meta                   |   23 +
+ Assets/_Audio/Coin Pickup.m4a                      |  Bin 28769 -> 0 bytes
+ Assets/_Audio/Coin Pickup.m4a.meta                 |    7 -
+ Assets/_Audio/Death.wav                            |  Bin 0 -> 127054 bytes
+ Assets/_Audio/Death.wav.meta                       |   23 +
+ Assets/_Audio/DeathMusic.wav                       |  Bin 0 -> 512074 bytes
+ Assets/_Audio/DeathMusic.wav.meta                  |   23 +
+ Assets/_Audio/GloopHit.wav                         |  Bin 0 -> 49230 bytes
+ Assets/_Audio/GloopHit.wav.meta                    |   23 +
+ Assets/_Audio/NextLevel.m4a                        |  Bin 70886 -> 0 bytes
+ Assets/_Audio/Shoot.m4a                            |  Bin 30122 -> 0 bytes
+ Assets/_Audio/Shoot.m4a.meta                       |    7 -
+ Assets/_Audio/WaterSplash01.wav                    |  Bin 0 -> 45130 bytes
+ Assets/_Audio/WaterSplash01.wav.meta               |   23 +
+ Assets/_Prefabs/Coin.prefab                        |    2 +-
+ Assets/_Prefabs/Enemy(Gloop).prefab                |    6 +-
+ Assets/_Prefabs/Enemy(MasterGloop).prefab          |  272 +++
+ .../Enemy(MasterGloop).prefab.meta}                |    4 +-
+ Assets/_Prefabs/Exit Door.prefab                   |    2 +-
+ Assets/_Prefabs/GameSession.prefab                 |    2 +
+ Assets/_Prefabs/Loading Screen.prefab              |  157 ++
+ .../Loading Screen.prefab.meta}                    |    4 +-
+ Assets/_Prefabs/Mushroom.prefab                    |    2 +-
+ Assets/_Prefabs/Player.prefab                      |   10 +-
+ Assets/_Scripts/Bullet.cs                          |    6 +-
+ Assets/_Scripts/Button.cs                          |   11 +-
+ Assets/_Scripts/CoinPickup.cs                      |    4 +-
+ Assets/_Scripts/EnemyHealth.cs                     |   11 +-
+ Assets/_Scripts/GameSession.cs                     |    8 +-
+ Assets/_Scripts/GloopMovement.cs                   |   42 +-
+ Assets/_Scripts/LevelExit.cs                       |    8 +-
+ Assets/_Scripts/LoadingScreen.cs                   |   29 +
+ Assets/_Scripts/LoadingScreen.cs.meta              |    2 +
+ Assets/_Scripts/MushroomScript.cs                  |    3 +-
+ Assets/_Scripts/PlayerMovement.cs                  |   15 +-
+ Assets/_Scripts/StarScript.cs                      |    6 -
+ 42 files changed, 3007 insertions(+), 1117 deletions(-)
+
+commit d938a0c927dcfc8a7871ff5af52224c947c48b87
+Author: TrustedBOY <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-22 15:32:41 +0300
+
+    The way Gloop get hits and dies is updated. It stops, and get a vertical knockback, and when dies, colliders go off so it will fall out of the camera, and will automatically destroy after a few seconds.
+
+ Assets/Scenes/Level_01.unity        | 4838 ++++++++++++++++++++++++++++++-----
+ Assets/Scenes/Level_03.unity        |    4 +
+ Assets/_Prefabs/Coin.prefab         |    2 +-
+ Assets/_Prefabs/Enemy(Gloop).prefab |    4 +-
+ Assets/_Prefabs/Exit Door.prefab    |    2 +-
+ Assets/_Prefabs/Mushroom.prefab     |    2 +-
+ Assets/_Prefabs/Player.prefab       |    2 +-
+ Assets/_Scripts/Bullet.cs           |    5 +-
+ Assets/_Scripts/EnemyHealth.cs      |   26 +-
+ Assets/_Scripts/GloopMovement.cs    |   32 +-
+ Assets/_Scripts/PlayerMovement.cs   |   10 +-
+ 11 files changed, 4275 insertions(+), 652 deletions(-)
+
+commit 62b96d0841caa3a7e0762bf784cb3c88f17d4eb1
+Author: Amir <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-22 09:22:16 +0300
+
+    Add Unity .gitignore and untrack generated files
+
+ .gitignore                                  | 83 +++++------------------------
+ .idea/.idea.CENG462_3/.idea/.gitignore      | 15 ------
+ .idea/.idea.CENG462_3/.idea/encodings.xml   |  4 --
+ .idea/.idea.CENG462_3/.idea/indexLayout.xml |  8 ---
+ .idea/.idea.CENG462_3/.idea/vcs.xml         |  6 ---
+ .vscode/extensions.json                     |  5 --
+ .vscode/launch.json                         | 10 ----
+ .vscode/settings.json                       | 71 ------------------------
+ CENG462_3.slnx                              |  3 --
+ 9 files changed, 14 insertions(+), 191 deletions(-)
+
+commit 06fe2c3d7cb9be446468140d2ea8e44cc583441e
+Author: Amir <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-22 00:57:30 +0300
+
+    Fixes
+    
+    Wall Jump fixed. Timer that causes arrow to stay after hitting ground is decreased to 0.5 seconds. Gloops do not rotate after getting hit anymore. they just jump up by linear vel of 10
+
+ Assets/Scenes/Level_02.unity                       | 2532 +++++++++++++-------
+ Assets/Scenes/Level_03.unity                       |  310 +--
+ Assets/Scenes/Level_04.unity                       |  735 +++---
+ Assets/Settings/DefaultVolumeProfile.asset         |    3 +
+ Assets/Settings/UniversalRP.asset                  |   66 +-
+ .../UniversalRenderPipelineGlobalSettings.asset    |   16 +-
+ Assets/_Prefabs/Enemy(Gloop).prefab                |    4 +-
+ Assets/_Scripts/Bullet.cs                          |    6 +-
+ Assets/_Scripts/GloopMovement.cs                   |    2 +-
+ Assets/_Scripts/StarScript.cs                      |    4 +-
+ ProjectSettings/EditorBuildSettings.asset          |    3 +
+ ProjectSettings/ProjectSettings.asset              |    5 +-
+ 12 files changed, 2385 insertions(+), 1301 deletions(-)
+
+commit c5be34ffe306425615ad1b92b53c3fa2aeb652be
+Author: Amir <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-20 01:27:17 +0300
+
+    Level 4 Added
+    
+    New map - a button can be pressed to disable a trap (different traps can have different buttons) - Map is bottom to top
+
+ Assets/Scenes/{Sample.unity => Level_04.unity}     | 22708 ++++++++++++++++---
+ .../{Sample.unity.meta => Level_04.unity.meta}     |     0
+ Assets/_Animations/Button.meta                     |     8 +
+ Assets/_Animations/Button/AC_Button.controller     |   246 +
+ .../_Animations/Button/AC_Button.controller.meta   |     8 +
+ Assets/_Animations/Button/Button_Flicker.anim      |    75 +
+ Assets/_Animations/Button/Button_Flicker.anim.meta |     8 +
+ Assets/_Animations/Button/Button_OFF.anim          |    72 +
+ Assets/_Animations/Button/Button_OFF.anim.meta     |     8 +
+ Assets/_Animations/Button/Button_ON.anim           |    72 +
+ Assets/_Animations/Button/Button_ON.anim.meta      |     8 +
+ Assets/_Scripts/Button.cs                          |    80 +
+ Assets/_Scripts/Button.cs.meta                     |     2 +
+ Assets/_Sprites/Button.png                         |   Bin 0 -> 456 bytes
+ Assets/_Sprites/Button.png.meta                    |   860 +
+ 15 files changed, 21383 insertions(+), 2772 deletions(-)
+
+commit 8901ecf3bbd30950b42d118761c2a756e319f92f
+Author: Amir <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-20 00:04:44 +0300
+
+    Lab 8 completion
+
+ Assets/Scenes/Level_01.unity            |   60 +-
+ Assets/Scenes/Level_02.unity            | 1130 ++++++++++++++++++++-----------
+ Assets/Scenes/Level_03.unity            |   60 +-
+ Assets/_Audio/NextLevel.m4a             |  Bin 0 -> 70886 bytes
+ Assets/_Audio/NextLevel.m4a.meta        |    7 +
+ Assets/_Audio/NextLevel.wav             |  Bin 0 -> 557130 bytes
+ Assets/_Audio/NextLevel.wav.meta        |   23 +
+ Assets/_Audio/Shoot.m4a                 |  Bin 0 -> 30122 bytes
+ Assets/_Audio/Shoot.m4a.meta            |    7 +
+ Assets/_Audio/Shoot.wav                 |  Bin 0 -> 233546 bytes
+ Assets/_Audio/Shoot.wav.meta            |   23 +
+ Assets/_Prefabs/Exit Door.prefab        |    7 +-
+ Assets/_Prefabs/GameSession.prefab      |   46 ++
+ Assets/_Prefabs/GameSession.prefab.meta |    7 +
+ Assets/_Prefabs/Player.prefab           |    5 +-
+ Assets/_Scripts/GameSession.cs          |   64 ++
+ Assets/_Scripts/GameSession.cs.meta     |    2 +
+ Assets/_Scripts/LevelExit.cs            |   27 +
+ Assets/_Scripts/PlayerMovement.cs       |   33 +-
+ 19 files changed, 1098 insertions(+), 403 deletions(-)
+
+commit bc25c41bd4037bca0dad9f487d3c4766a5eb8ffe
+Author: Amir <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-19 22:29:06 +0300
+
+    3 Levels added, Levels switch after completing one,  Coin added
+
+ Assets/InputSystem_Actions.inputactions            |    11 +
+ Assets/Scenes/Level_01.unity                       |  7158 ++++++++
+ ...{SampleScene.unity.meta => Level_01.unity.meta} |     0
+ Assets/Scenes/Level_02.unity                       | 12640 ++++++++++++++
+ Assets/Scenes/Level_02.unity.meta                  |     7 +
+ Assets/Scenes/Level_03.unity                       | 17110 +++++++++++++++++++
+ Assets/Scenes/Level_03.unity.meta                  |     7 +
+ Assets/Scenes/{SampleScene.unity => Sample.unity}  |  1825 +-
+ Assets/Scenes/Sample.unity.meta                    |     7 +
+ Assets/_Animations/Coin.meta                       |     8 +
+ Assets/_Animations/Coin/AC_Coin.controller         |   133 +
+ Assets/_Animations/Coin/AC_Coin.controller.meta    |     8 +
+ Assets/_Animations/Coin/Coin_Idle.anim             |   153 +
+ Assets/_Animations/Coin/Coin_Idle.anim.meta        |     8 +
+ Assets/_Animations/Coin/Coin_Picking.anim          |   120 +
+ Assets/_Animations/Coin/Coin_Picking.anim.meta     |     8 +
+ Assets/_Audio.meta                                 |     8 +
+ Assets/_Audio/Bounce.m4a                           |   Bin 0 -> 46118 bytes
+ Assets/_Audio/Bounce.m4a.meta                      |     7 +
+ Assets/_Audio/Bounce.wav                           |   Bin 0 -> 360526 bytes
+ Assets/_Audio/Bounce.wav.meta                      |    23 +
+ Assets/_Audio/Coin Pickup.m4a                      |   Bin 0 -> 28769 bytes
+ Assets/_Audio/Coin Pickup.m4a.meta                 |     7 +
+ Assets/_Audio/Coin Pickup.wav                      |   Bin 0 -> 221258 bytes
+ Assets/_Audio/Coin Pickup.wav.meta                 |    23 +
+ Assets/_Prefabs/Coin.prefab                        |   168 +
+ Assets/_Prefabs/Coin.prefab.meta                   |     7 +
+ Assets/_Prefabs/Enemy(Gloop).prefab                |    12 +-
+ Assets/_Prefabs/Exit Door.prefab                   |   153 +
+ Assets/_Prefabs/Exit Door.prefab.meta              |     7 +
+ Assets/_Prefabs/Mushroom.prefab                    |     2 +
+ Assets/_Scripts/CoinPickup.cs                      |    39 +
+ Assets/_Scripts/CoinPickup.cs.meta                 |     2 +
+ Assets/_Scripts/LevelExit.cs                       |    19 +
+ Assets/_Scripts/LevelExit.cs.meta                  |     2 +
+ Assets/_Scripts/MushroomScript.cs                  |     4 +
+ Assets/_Sprites/Coin.meta                          |     8 +
+ Assets/_Sprites/Coin/Coin.png                      |   Bin 0 -> 2951 bytes
+ Assets/_Sprites/Coin/Coin.png.meta                 |   854 +
+ Assets/_Sprites/Coin/Coin_Pick.png                 |   Bin 0 -> 2695 bytes
+ Assets/_Sprites/Coin/Coin_Pick.png.meta            |   601 +
+ Assets/_Sprites/Gloop.meta                         |     8 +
+ .../_Sprites/{ => Gloop}/SPA_Enemy_Right_Red.png   |   Bin
+ .../{ => Gloop}/SPA_Enemy_Right_Red.png.meta       |     0
+ .../{ => Gloop}/SPA_Enemy_Right_Yellow.png         |   Bin
+ .../{ => Gloop}/SPA_Enemy_Right_Yellow.png.meta    |     0
+ Assets/_Sprites/Objects.meta                       |     8 +
+ Assets/_Sprites/{ => Objects}/Arow.png             |   Bin
+ Assets/_Sprites/{ => Objects}/Arow.png.meta        |     0
+ Assets/_Sprites/{ => Objects}/Mushroom_Anim.png    |   Bin
+ .../_Sprites/{ => Objects}/Mushroom_Anim.png.meta  |     0
+ Assets/_Sprites/{ => Objects}/Star.png             |   Bin
+ Assets/_Sprites/{ => Objects}/Star.png.meta        |     0
+ Assets/_Sprites/Player.meta                        |     8 +
+ Assets/_Sprites/{ => Player}/SPA_Player_Bronze.png |   Bin
+ .../{ => Player}/SPA_Player_Bronze.png.meta        |     0
+ Assets/_Sprites/{ => Player}/SPA_Player_Ginger.png |   Bin
+ .../{ => Player}/SPA_Player_Ginger.png.meta        |     0
+ Assets/_Sprites/SPA_Rock_Grass_Water.png.meta      |     8 +-
+ Assets/_Tiles/MainPalette/MainPalette.prefab       |    72 +-
+ ProjectSettings/EditorBuildSettings.asset          |     8 +-
+ ProjectSettings/Physics2DSettings.asset            |     2 +-
+ ProjectSettings/TagManager.asset                   |     5 +-
+ 63 files changed, 40905 insertions(+), 363 deletions(-)
+
+commit 00746b7ddde3fa46963a0f94c9527b4ef2a75914
+Author: TrustedBOY <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-18 18:38:17 +0300
+
+    Gloop movement fixed
+
+ .idea/.idea.CENG462_3/.idea/vcs.xml |   6 +
+ Assets/Scenes/SampleScene.unity     | 250 +++++++++++++++++++++---------------
+ Assets/_Scripts/GloopMovement.cs    |   6 +
+ Assets/_Scripts/PlayerMovement.cs   |   6 +-
+ 4 files changed, 164 insertions(+), 104 deletions(-)
+
+commit 6c1913641c9a9be2e933e62c277b45e45d02014c
+Author: Amir <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-18 10:23:36 +0300
+
+    some changes
+
+ Assets/Scenes/SampleScene.unity                    |   168 +-
+ Assets/TextMesh Pro.meta                           |     8 +
+ Assets/TextMesh Pro/Fonts.meta                     |     8 +
+ Assets/TextMesh Pro/Fonts/LiberationSans - OFL.txt |    46 +
+ .../Fonts/LiberationSans - OFL.txt.meta            |     8 +
+ Assets/TextMesh Pro/Fonts/LiberationSans.ttf       |   Bin 0 -> 350200 bytes
+ Assets/TextMesh Pro/Fonts/LiberationSans.ttf.meta  |    19 +
+ Assets/TextMesh Pro/Resources.meta                 |     8 +
+ .../TextMesh Pro/Resources/Fonts & Materials.meta  |     9 +
+ .../LiberationSans SDF - Drop Shadow.mat           |   106 +
+ .../LiberationSans SDF - Drop Shadow.mat.meta      |     8 +
+ .../LiberationSans SDF - Fallback.asset            |   348 +
+ .../LiberationSans SDF - Fallback.asset.meta       |     8 +
+ .../LiberationSans SDF - Outline.mat               |   104 +
+ .../LiberationSans SDF - Outline.mat.meta          |     8 +
+ .../Fonts & Materials/LiberationSans SDF.asset     |  7821 ++++++++++++
+ .../LiberationSans SDF.asset.meta                  |     8 +
+ .../LineBreaking Following Characters.txt          |     1 +
+ .../LineBreaking Following Characters.txt.meta     |     8 +
+ .../Resources/LineBreaking Leading Characters.txt  |     1 +
+ .../LineBreaking Leading Characters.txt.meta       |     8 +
+ Assets/TextMesh Pro/Resources/Sprite Assets.meta   |     9 +
+ .../Resources/Sprite Assets/EmojiOne.asset         |   659 +
+ .../Resources/Sprite Assets/EmojiOne.asset.meta    |     8 +
+ Assets/TextMesh Pro/Resources/Style Sheets.meta    |     9 +
+ .../Style Sheets/Default Style Sheet.asset         |    81 +
+ .../Style Sheets/Default Style Sheet.asset.meta    |     8 +
+ Assets/TextMesh Pro/Resources/TMP Settings.asset   |    52 +
+ .../TextMesh Pro/Resources/TMP Settings.asset.meta |     8 +
+ Assets/TextMesh Pro/Shaders.meta                   |     8 +
+ Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl      |   178 +
+ Assets/TextMesh Pro/Shaders/SDFFunctions.hlsl.meta |    10 +
+ .../Shaders/TMP_Bitmap-Custom-Atlas.shader         |   145 +
+ .../Shaders/TMP_Bitmap-Custom-Atlas.shader.meta    |     9 +
+ .../TextMesh Pro/Shaders/TMP_Bitmap-Mobile.shader  |   155 +
+ .../Shaders/TMP_Bitmap-Mobile.shader.meta          |     9 +
+ Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader      |   145 +
+ Assets/TextMesh Pro/Shaders/TMP_Bitmap.shader.meta |     9 +
+ Assets/TextMesh Pro/Shaders/TMP_SDF Overlay.shader |   326 +
+ .../Shaders/TMP_SDF Overlay.shader.meta            |     9 +
+ Assets/TextMesh Pro/Shaders/TMP_SDF SSD.shader     |   321 +
+ .../TextMesh Pro/Shaders/TMP_SDF SSD.shader.meta   |     9 +
+ .../Shaders/TMP_SDF-HDRP LIT.shadergraph           | 12074 +++++++++++++++++++
+ .../Shaders/TMP_SDF-HDRP LIT.shadergraph.meta      |    10 +
+ .../Shaders/TMP_SDF-HDRP UNLIT.shadergraph         | 11759 ++++++++++++++++++
+ .../Shaders/TMP_SDF-HDRP UNLIT.shadergraph.meta    |    10 +
+ .../Shaders/TMP_SDF-Mobile Masking.shader          |   258 +
+ .../Shaders/TMP_SDF-Mobile Masking.shader.meta     |     9 +
+ .../Shaders/TMP_SDF-Mobile Overlay.shader          |   252 +
+ .../Shaders/TMP_SDF-Mobile Overlay.shader.meta     |     9 +
+ .../TextMesh Pro/Shaders/TMP_SDF-Mobile SSD.shader |   106 +
+ .../Shaders/TMP_SDF-Mobile SSD.shader.meta         |     9 +
+ .../Shaders/TMP_SDF-Mobile-2-Pass.shader           |   389 +
+ .../Shaders/TMP_SDF-Mobile-2-Pass.shader.meta      |     9 +
+ Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader  |   250 +
+ .../Shaders/TMP_SDF-Mobile.shader.meta             |     9 +
+ .../Shaders/TMP_SDF-Surface-Mobile.shader          |   139 +
+ .../Shaders/TMP_SDF-Surface-Mobile.shader.meta     |     9 +
+ Assets/TextMesh Pro/Shaders/TMP_SDF-Surface.shader |   159 +
+ .../Shaders/TMP_SDF-Surface.shader.meta            |     9 +
+ .../Shaders/TMP_SDF-URP Lit.shadergraph            | 11932 ++++++++++++++++++
+ .../Shaders/TMP_SDF-URP Lit.shadergraph.meta       |    10 +
+ .../Shaders/TMP_SDF-URP Unlit.shadergraph          | 11629 ++++++++++++++++++
+ .../Shaders/TMP_SDF-URP Unlit.shadergraph.meta     |    10 +
+ Assets/TextMesh Pro/Shaders/TMP_SDF.shader         |   326 +
+ Assets/TextMesh Pro/Shaders/TMP_SDF.shader.meta    |     9 +
+ Assets/TextMesh Pro/Shaders/TMP_Sprite.shader      |   131 +
+ Assets/TextMesh Pro/Shaders/TMP_Sprite.shader.meta |     9 +
+ Assets/TextMesh Pro/Shaders/TMPro.cginc            |    84 +
+ Assets/TextMesh Pro/Shaders/TMPro.cginc.meta       |     9 +
+ Assets/TextMesh Pro/Shaders/TMPro_Mobile.cginc     |   165 +
+ .../TextMesh Pro/Shaders/TMPro_Mobile.cginc.meta   |     9 +
+ Assets/TextMesh Pro/Shaders/TMPro_Properties.cginc |    80 +
+ .../Shaders/TMPro_Properties.cginc.meta            |     9 +
+ Assets/TextMesh Pro/Shaders/TMPro_Surface.cginc    |    99 +
+ .../TextMesh Pro/Shaders/TMPro_Surface.cginc.meta  |     9 +
+ Assets/TextMesh Pro/Sprites.meta                   |     8 +
+ .../TextMesh Pro/Sprites/EmojiOne Attribution.txt  |     3 +
+ .../Sprites/EmojiOne Attribution.txt.meta          |     7 +
+ Assets/TextMesh Pro/Sprites/EmojiOne.json          |   156 +
+ Assets/TextMesh Pro/Sprites/EmojiOne.json.meta     |     8 +
+ Assets/TextMesh Pro/Sprites/EmojiOne.png           |   Bin 0 -> 112319 bytes
+ Assets/TextMesh Pro/Sprites/EmojiOne.png.meta      |   431 +
+ Assets/_Animations/Arow/AC_Star.controller         |    72 +
+ Assets/_Animations/Arow/AC_Star.controller.meta    |     8 +
+ Assets/_Animations/Arow/Star_Anim.anim             |    81 +
+ Assets/_Animations/Arow/Star_Anim.anim.meta        |     8 +
+ Assets/_Animations/Arow/Start.controller           |    72 +
+ Assets/_Animations/Arow/Start.controller.meta      |     8 +
+ Assets/_Prefabs/Arow.prefab                        |    36 +-
+ Assets/_Prefabs/Enemy(Gloop).prefab                |    14 +
+ Assets/_Prefabs/Star.prefab                        |   129 +
+ Assets/_Prefabs/Star.prefab.meta                   |     7 +
+ Assets/_Scripts/Bullet.cs                          |    26 +-
+ Assets/_Scripts/EnemyHealth.cs                     |    18 +
+ Assets/_Scripts/EnemyHealth.cs.meta                |     2 +
+ Assets/_Scripts/GloopMovement.cs                   |     6 +
+ Assets/_Scripts/PlayerMovement.cs                  |    56 +-
+ Assets/_Scripts/StarScript.cs                      |    17 +
+ Assets/_Scripts/StarScript.cs.meta                 |     2 +
+ Assets/_Sprites/Star.png                           |   Bin 0 -> 1167 bytes
+ Assets/_Sprites/Star.png.meta                      |   234 +
+ 102 files changed, 62246 insertions(+), 22 deletions(-)
+
+commit eec03fb36210c1146101dbc0499333239d2109ed
+Author: Amir <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-16 23:04:02 +0300
+
+    Add player shooting and hazard gameplay
+    
+    Add attack input and shooting animation, a projectile that can destroy enemies, and hazard tiles with collision support. Update player physics, enemy behavior, and the sample scene.
+
+ .vsconfig                                       |    6 +
+ Assets/InputSystem_Actions.inputactions         |   43 +
+ Assets/Scenes/SampleScene.unity                 | 8212 +++++++++++++++++++----
+ Assets/_Animations/Arow.meta                    |    8 +
+ Assets/_Animations/Arow/AC_Arow.controller      |   72 +
+ Assets/_Animations/Arow/AC_Arow.controller.meta |    8 +
+ Assets/_Animations/Arow/Arow_rotating.anim      |   87 +
+ Assets/_Animations/Arow/Arow_rotating.anim.meta |    8 +
+ Assets/_Animations/Player/Player.controller     |   84 +
+ Assets/_Animations/Player/Shooting.anim         |    2 +-
+ Assets/_Prefabs/Arow.prefab                     |  196 +
+ Assets/_Prefabs/Arow.prefab.meta                |    7 +
+ Assets/_Prefabs/Enemy(Gloop).prefab             |    6 +-
+ Assets/_Prefabs/Mushroom.prefab                 |    4 +-
+ Assets/_Prefabs/Player.prefab                   |   72 +-
+ Assets/_Scripts/Bullet.cs                       |   53 +
+ Assets/_Scripts/Bullet.cs.meta                  |    2 +
+ Assets/_Scripts/PlayerMovement.cs               |   44 +-
+ Assets/_Sprites/Arow.png                        |  Bin 0 -> 763 bytes
+ Assets/_Sprites/Arow.png.meta                   |  312 +
+ Assets/_Sprites/Mushroom_Anim.png.meta          |   36 +-
+ Assets/_Sprites/SPA_Ladder.png.meta             |    2 +-
+ Assets/_Sprites/Spikes.png.meta                 |   16 +-
+ Assets/_Tiles/MainPalette/MainPalette.prefab    |   20 +-
+ Assets/_Tiles/Spikes.meta                       |    8 +
+ Assets/_Tiles/Spikes/Spikes.asset               |   36 +
+ Assets/_Tiles/Spikes/Spikes.asset.meta          |    8 +
+ Packages/packages-lock.json                     |    7 -
+ ProjectSettings/Physics2DSettings.asset         |    2 +-
+ ProjectSettings/TagManager.asset                |   14 +-
+ ProjectSettings/VersionControlSettings.asset    |    2 +-
+ 31 files changed, 7855 insertions(+), 1522 deletions(-)
+
+commit 562172a8895a9b0712b01943fcd159fb718c1bdb
+Author: Amir Saebi <amirhoseinsaebi.83@gmail.com>
+Date:   2026-12-16 09:26:53 +0300
+
+    Initial check-in
+
+ .gitignore                                         |   107 +
+ .idea/.idea.CENG462_3/.idea/.gitignore             |    15 +
+ .idea/.idea.CENG462_3/.idea/encodings.xml          |     4 +
+ .idea/.idea.CENG462_3/.idea/indexLayout.xml        |     8 +
+ .vscode/extensions.json                            |     5 +
+ .vscode/launch.json                                |    10 +
+ .vscode/settings.json                              |    71 +
+ Assets/InputSystem_Actions.inputactions            |   156 +
+ Assets/InputSystem_Actions.inputactions.meta       |    14 +
+ Assets/Scenes.meta                                 |     8 +
+ Assets/Scenes/SampleScene.unity                    | 12918 +++++++++++++++++++
+ Assets/Scenes/SampleScene.unity.meta               |     7 +
+ Assets/Settings.meta                               |     8 +
+ Assets/Settings/DefaultVolumeProfile.asset         |   795 ++
+ Assets/Settings/DefaultVolumeProfile.asset.meta    |     8 +
+ Assets/Settings/Lit2DSceneTemplate.scenetemplate   |    71 +
+ .../Settings/Lit2DSceneTemplate.scenetemplate.meta |     8 +
+ Assets/Settings/Renderer2D.asset                   |    69 +
+ Assets/Settings/Renderer2D.asset.meta              |     8 +
+ Assets/Settings/Scenes.meta                        |     8 +
+ Assets/Settings/Scenes/URP2DSceneTemplate.unity    |   350 +
+ .../Settings/Scenes/URP2DSceneTemplate.unity.meta  |     7 +
+ Assets/Settings/UniversalRP.asset                  |   143 +
+ Assets/Settings/UniversalRP.asset.meta             |     8 +
+ .../UniversalRenderPipelineGlobalSettings.asset    |   426 +
+ ...niversalRenderPipelineGlobalSettings.asset.meta |     8 +
+ Assets/_Animations.meta                            |     8 +
+ Assets/_Animations/Bouncable.meta                  |     8 +
+ Assets/_Animations/Bouncable/Mushroom.meta         |     8 +
+ .../Bouncable/Mushroom/AC_Mushroom.controller      |   156 +
+ .../Bouncable/Mushroom/AC_Mushroom.controller.meta |     8 +
+ .../Bouncable/Mushroom/Mushroom_Idle.anim          |    72 +
+ .../Bouncable/Mushroom/Mushroom_Idle.anim.meta     |     8 +
+ .../Bouncable/Mushroom/Mushroom_Jump.anim          |    81 +
+ .../Bouncable/Mushroom/Mushroom_Jump.anim.meta     |     8 +
+ Assets/_Animations/CemeraBlends.asset              |    59 +
+ Assets/_Animations/CemeraBlends.asset.meta         |     8 +
+ Assets/_Animations/Monster.meta                    |     8 +
+ Assets/_Animations/Monster/AC_Gloop.controller     |    78 +
+ .../_Animations/Monster/AC_Gloop.controller.meta   |     8 +
+ Assets/_Animations/Monster/Gloop.anim              |    87 +
+ Assets/_Animations/Monster/Gloop.anim.meta         |     8 +
+ Assets/_Animations/Monster/Idling.anim             |    81 +
+ Assets/_Animations/Monster/Idling.anim.meta        |     8 +
+ Assets/_Animations/Monster/Walking.anim            |    87 +
+ Assets/_Animations/Monster/Walking.anim.meta       |     8 +
+ Assets/_Animations/Player.meta                     |     8 +
+ Assets/_Animations/Player/Climbing.anim            |    75 +
+ Assets/_Animations/Player/Climbing.anim.meta       |     8 +
+ Assets/_Animations/Player/Dying.anim               |    81 +
+ Assets/_Animations/Player/Dying.anim.meta          |     8 +
+ Assets/_Animations/Player/Idling.anim              |    81 +
+ Assets/_Animations/Player/Idling.anim.meta         |     8 +
+ Assets/_Animations/Player/Jumping.anim             |    78 +
+ Assets/_Animations/Player/Jumping.anim.meta        |     8 +
+ Assets/_Animations/Player/Player.controller        |   473 +
+ Assets/_Animations/Player/Player.controller.meta   |     8 +
+ Assets/_Animations/Player/Rolling.anim             |    84 +
+ Assets/_Animations/Player/Rolling.anim.meta        |     8 +
+ Assets/_Animations/Player/Running.anim             |    99 +
+ Assets/_Animations/Player/Running.anim.meta        |     8 +
+ Assets/_Animations/Player/Shooting.anim            |    84 +
+ Assets/_Animations/Player/Shooting.anim.meta       |     8 +
+ Assets/_Materials.meta                             |     8 +
+ Assets/_Materials/Bouncy Ground.physicsMaterial2D  |    14 +
+ .../Bouncy Ground.physicsMaterial2D.meta           |     8 +
+ Assets/_Materials/Bouncy.physicsMaterial2D         |    14 +
+ Assets/_Materials/Bouncy.physicsMaterial2D.meta    |     8 +
+ Assets/_Materials/NoFriction.physicsMaterial2D     |    14 +
+ .../_Materials/NoFriction.physicsMaterial2D.meta   |     8 +
+ Assets/_Prefabs.meta                               |     8 +
+ Assets/_Prefabs/Enemy(Gloop).prefab                |   252 +
+ Assets/_Prefabs/Enemy(Gloop).prefab.meta           |     7 +
+ Assets/_Prefabs/Mushroom.prefab                    |   181 +
+ Assets/_Prefabs/Mushroom.prefab.meta               |     7 +
+ Assets/_Prefabs/Player.prefab                      |   310 +
+ Assets/_Prefabs/Player.prefab.meta                 |     7 +
+ Assets/_Scripts.meta                               |     8 +
+ Assets/_Scripts/GloopMovement.cs                   |    44 +
+ Assets/_Scripts/GloopMovement.cs.meta              |     2 +
+ Assets/_Scripts/GroundPainter.cs                   |   132 +
+ Assets/_Scripts/GroundPainter.cs.meta              |     2 +
+ Assets/_Scripts/MushroomScript.cs                  |    18 +
+ Assets/_Scripts/MushroomScript.cs.meta             |     2 +
+ Assets/_Scripts/PlayerMovement.cs                  |   227 +
+ Assets/_Scripts/PlayerMovement.cs.meta             |     2 +
+ Assets/_Sprites.meta                               |     8 +
+ Assets/_Sprites/GrottoBGTile.asset                 |    55 +
+ Assets/_Sprites/GrottoBGTile.asset.meta            |     8 +
+ Assets/_Sprites/GrottoRuleTile.asset               |   344 +
+ Assets/_Sprites/GrottoRuleTile.asset.meta          |     8 +
+ Assets/_Sprites/GrottoWaterTile.asset              |    48 +
+ Assets/_Sprites/GrottoWaterTile.asset.meta         |     8 +
+ Assets/_Sprites/Materials.meta                     |     8 +
+ Assets/_Sprites/Materials/Mushroom 1.mat           |    50 +
+ Assets/_Sprites/Materials/Mushroom 1.mat.meta      |     8 +
+ Assets/_Sprites/Mushroom_Anim.png                  |   Bin 0 -> 830 bytes
+ Assets/_Sprites/Mushroom_Anim.png.meta             |   252 +
+ Assets/_Sprites/SPA_Background.png                 |   Bin 0 -> 14836 bytes
+ Assets/_Sprites/SPA_Background.png.meta            |   553 +
+ Assets/_Sprites/SPA_Coins.png                      |   Bin 0 -> 20587 bytes
+ Assets/_Sprites/SPA_Coins.png.meta                 |   444 +
+ Assets/_Sprites/SPA_Enemy_Right_Red.png            |   Bin 0 -> 1595 bytes
+ Assets/_Sprites/SPA_Enemy_Right_Red.png.meta       |   286 +
+ Assets/_Sprites/SPA_Enemy_Right_Yellow.png         |   Bin 0 -> 1561 bytes
+ Assets/_Sprites/SPA_Enemy_Right_Yellow.png.meta    |   288 +
+ Assets/_Sprites/SPA_Ladder.png                     |   Bin 0 -> 19854 bytes
+ Assets/_Sprites/SPA_Ladder.png.meta                |   160 +
+ Assets/_Sprites/SPA_Player_Bronze.png              |   Bin 0 -> 5745 bytes
+ Assets/_Sprites/SPA_Player_Bronze.png.meta         |   884 ++
+ Assets/_Sprites/SPA_Player_Ginger.png              |   Bin 0 -> 6403 bytes
+ Assets/_Sprites/SPA_Player_Ginger.png.meta         |   886 ++
+ Assets/_Sprites/SPA_Rock_Grass_Water.png           |   Bin 0 -> 36080 bytes
+ Assets/_Sprites/SPA_Rock_Grass_Water.png.meta      |   825 ++
+ Assets/_Sprites/Spikes.png                         |   Bin 0 -> 16596 bytes
+ Assets/_Sprites/Spikes.png.meta                    |   182 +
+ Assets/_Sprites/doorway-white.png                  |   Bin 0 -> 1865 bytes
+ Assets/_Sprites/doorway-white.png.meta             |   156 +
+ Assets/_Tiles.meta                                 |     8 +
+ Assets/_Tiles/Back.meta                            |     8 +
+ Assets/_Tiles/Back/SPA_Background_0.asset          |    36 +
+ Assets/_Tiles/Back/SPA_Background_0.asset.meta     |     8 +
+ Assets/_Tiles/Back/SPA_Background_1.asset          |    36 +
+ Assets/_Tiles/Back/SPA_Background_1.asset.meta     |     8 +
+ Assets/_Tiles/Back/SPA_Background_10.asset         |    36 +
+ Assets/_Tiles/Back/SPA_Background_10.asset.meta    |     8 +
+ Assets/_Tiles/Back/SPA_Background_11.asset         |    36 +
+ Assets/_Tiles/Back/SPA_Background_11.asset.meta    |     8 +
+ Assets/_Tiles/Back/SPA_Background_12.asset         |    36 +
+ Assets/_Tiles/Back/SPA_Background_12.asset.meta    |     8 +
+ Assets/_Tiles/Back/SPA_Background_13.asset         |    36 +
+ Assets/_Tiles/Back/SPA_Background_13.asset.meta    |     8 +
+ Assets/_Tiles/Back/SPA_Background_14.asset         |    36 +
+ Assets/_Tiles/Back/SPA_Background_14.asset.meta    |     8 +
+ Assets/_Tiles/Back/SPA_Background_15.asset         |    36 +
+ Assets/_Tiles/Back/SPA_Background_15.asset.meta    |     8 +
+ Assets/_Tiles/Back/SPA_Background_2.asset          |    36 +
+ Assets/_Tiles/Back/SPA_Background_2.asset.meta     |     8 +
+ Assets/_Tiles/Back/SPA_Background_3.asset          |    36 +
+ Assets/_Tiles/Back/SPA_Background_3.asset.meta     |     8 +
+ Assets/_Tiles/Back/SPA_Background_4.asset          |    36 +
+ Assets/_Tiles/Back/SPA_Background_4.asset.meta     |     8 +
+ Assets/_Tiles/Back/SPA_Background_5.asset          |    36 +
+ Assets/_Tiles/Back/SPA_Background_5.asset.meta     |     8 +
+ Assets/_Tiles/Back/SPA_Background_6.asset          |    36 +
+ Assets/_Tiles/Back/SPA_Background_6.asset.meta     |     8 +
+ Assets/_Tiles/Back/SPA_Background_7.asset          |    36 +
+ Assets/_Tiles/Back/SPA_Background_7.asset.meta     |     8 +
+ Assets/_Tiles/Back/SPA_Background_8.asset          |    36 +
+ Assets/_Tiles/Back/SPA_Background_8.asset.meta     |     8 +
+ Assets/_Tiles/Back/SPA_Background_9.asset          |    36 +
+ Assets/_Tiles/Back/SPA_Background_9.asset.meta     |     8 +
+ Assets/_Tiles/Door.meta                            |     8 +
+ Assets/_Tiles/Door/doorway-white.asset             |    36 +
+ Assets/_Tiles/Door/doorway-white.asset.meta        |     8 +
+ Assets/_Tiles/Ladder.meta                          |     8 +
+ Assets/_Tiles/Ladder/SPA_Ladder.asset              |    36 +
+ Assets/_Tiles/Ladder/SPA_Ladder.asset.meta         |     8 +
+ Assets/_Tiles/MainPalette.meta                     |     8 +
+ Assets/_Tiles/MainPalette/MainPalette.prefab       |  1103 ++
+ Assets/_Tiles/MainPalette/MainPalette.prefab.meta  |     7 +
+ Assets/_Tiles/Mushroom.meta                        |     8 +
+ Assets/_Tiles/Mushroom/Mushroom_01.asset           |    36 +
+ Assets/_Tiles/Mushroom/Mushroom_01.asset.meta      |     8 +
+ Assets/_Tiles/Platforms.meta                       |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_0.asset  |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_0.asset.meta    |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_1.asset  |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_1.asset.meta    |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_10.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_10.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_11.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_11.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_12.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_12.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_13.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_13.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_14.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_14.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_15.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_15.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_16.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_16.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_17.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_17.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_18.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_18.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_19.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_19.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_2.asset  |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_2.asset.meta    |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_20.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_20.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_21.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_21.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_22.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_22.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_23.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_23.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_24.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_24.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_25.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_25.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_26.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_26.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_27.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_27.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_28.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_28.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_29.asset |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_29.asset.meta   |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_3.asset  |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_3.asset.meta    |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_4.asset  |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_4.asset.meta    |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_5.asset  |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_5.asset.meta    |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_6.asset  |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_6.asset.meta    |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_7.asset  |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_7.asset.meta    |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_8.asset  |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_8.asset.meta    |     8 +
+ .../_Tiles/Platforms/SPA_Rock_Grass_Water_9.asset  |    36 +
+ .../Platforms/SPA_Rock_Grass_Water_9.asset.meta    |     8 +
+ CENG462_3.slnx                                     |     3 +
+ Packages/manifest.json                             |    58 +
+ Packages/packages-lock.json                        |   636 +
+ ProjectSettings/AudioManager.asset                 |    19 +
+ ProjectSettings/ClusterInputManager.asset          |     6 +
+ ProjectSettings/DynamicsManager.asset              |    36 +
+ ProjectSettings/EditorBuildSettings.asset          |    14 +
+ ProjectSettings/EditorSettings.asset               |    50 +
+ ProjectSettings/GraphicsSettings.asset             |    69 +
+ ProjectSettings/InputManager.asset                 |   487 +
+ ProjectSettings/MemorySettings.asset               |    35 +
+ ProjectSettings/MultiplayerManager.asset           |     7 +
+ ProjectSettings/NavMeshAreas.asset                 |    91 +
+ ProjectSettings/NetworkManager.asset               |     8 +
+ ProjectSettings/PackageManagerSettings.asset       |    40 +
+ .../Packages/com.unity.ai.assistant/Settings.json  |    11 +
+ ProjectSettings/Physics2DSettings.asset            |    57 +
+ ProjectSettings/PresetManager.asset                |     7 +
+ ProjectSettings/ProjectSettings.asset              |   706 +
+ ProjectSettings/ProjectVersion.txt                 |     2 +
+ ProjectSettings/QualitySettings.asset              |   343 +
+ ProjectSettings/SceneTemplateSettings.json         |   121 +
+ ProjectSettings/ShaderGraphSettings.asset          |    19 +
+ ProjectSettings/TagManager.asset                   |    63 +
+ ProjectSettings/TimeManager.asset                  |     9 +
+ ProjectSettings/URPProjectSettings.asset           |    16 +
+ ProjectSettings/UnityConnectSettings.asset         |    40 +
+ ProjectSettings/VFXManager.asset                   |    12 +
+ ProjectSettings/VersionControlSettings.asset       |     7 +
+ ProjectSettings/XRSettings.asset                   |    10 +
+ global.json                                        |     7 +
+ ignore.conf                                        |    62 +
+ 257 files changed, 30281 insertions(+)
